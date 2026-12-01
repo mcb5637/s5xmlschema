@@ -8806,6 +8806,11 @@
 				</xs:element>
 			</xs:sequence>
 	</xs:complexType>
+	<xs:simpleType name="ModPackName">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[a-zA-Z_/\\]+"></xs:pattern>
+		</xs:restriction>
+	</xs:simpleType>
 	<xs:complexType name="CppLogic__ModLoader__ModpackDesc">
 			<xs:sequence>
 				<xs:element name="LoaderPath" type="xs:string"/>
@@ -8813,9 +8818,9 @@
 				<xs:element name="MainmenuPath" type="xs:string"/>
 				<xs:element name="Version" type="xs:string"/>
 				<xs:element name="Description" type="xs:string"/>
-				<xs:element name="Required" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
-				<xs:element name="Incompatible" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
-				<xs:element name="Override" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="Required" type="ModPackName" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="Incompatible" type="ModPackName" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element name="Override" type="ModPackName" minOccurs="0" maxOccurs="unbounded"/>
 				<xs:element name="Settings" minOccurs="0" maxOccurs="unbounded">
 					<xs:complexType>
 						<xs:sequence>
